@@ -17,8 +17,10 @@
   --rule:#141413;
   --link:#1155cc;
   --grid:#d9d9d9;
-  --note-bg:#f6f1e7;    /* transcript box */
+  --note-bg:#f6f1e7;    /* tool and payload cards */
   --note-bd:#e2dacb;
+  --turn-bg:#f7f7f5;    /* transcript turn cards */
+  --turn-bd:#e4e2dc;
   /* Entity colours: keep the SAME mapping in every chart of a report */
   --c1:#2f6fde; --c2:#f0a30a; --c3:#1aa57a; --c4:#ec6a3f; --c5:#8b62d9; --c6:#7f8a96;
 }
@@ -89,20 +91,28 @@ table.data tr.group td{ background:#efefef; font-weight:700; }
 table.data.light th{ background:#f1ede4; color:var(--ink); border-color:#8a8a8a; }
 table.data.light td{ border-color:#8a8a8a; }
 
-/* ---------- Transcript / quoted output box ---------- */
-.transcript{ background:var(--note-bg); border:0.75pt solid var(--note-bd);
-  padding:10pt 13pt; font-size:9pt; line-height:1.45; }
-.transcript .who{ font:600 7.8pt "Poppins", sans-serif; letter-spacing:.06em; text-transform:uppercase;
-  color:var(--muted); margin:8pt 0 2pt; }
-.transcript .who:first-child{ margin-top:0; }
-.transcript p{ margin:0 0 6pt; }
+/* ---------- Transcript: one card per turn ---------- */
+.transcript{ font:8.6pt/1.45 "Poppins", sans-serif; color:#2b2b2b; }
+.transcript .t-title{ font:600 12pt/1.25 "Poppins", sans-serif; color:var(--ink); margin:0 0 7pt; }
+.transcript .turn{ background:var(--turn-bg); border:0.6pt solid var(--turn-bd); border-left:2.2pt solid var(--c6);
+  border-radius:2pt; padding:5pt 9pt 3pt; margin:0 0 5pt; break-inside:avoid; }
+.transcript .turn.ai{ border-left-color:var(--c4); }   /* the system being evaluated */
+.transcript .turn.tool{ background:var(--note-bg); border-color:var(--note-bd); border-left-color:#c2b28c; }
+.transcript .who{ font:500 7pt "Poppins", sans-serif; color:var(--muted); margin:0 0 2pt; }
+.transcript p{ margin:0 0 4pt; }
+.transcript .gap{ color:var(--muted); margin:0 0 4pt 2pt; }   /* […] between turns */
+.transcript mark{ background:#fde6a8; color:inherit; padding:0 1pt; }
 .transcript .redacted{ color:var(--muted); font-style:italic; }
+.transcript pre{ margin:1pt 0 4pt; }
+.t-note{ font:italic 7.6pt/1.4 "Lora", serif; color:var(--muted); margin:3pt 0 0; }
 
 /* ---------- Key findings box (optional, use sparingly) ---------- */
 .keybox{ border-left:2.5pt solid var(--ink); padding:2pt 0 2pt 12pt; margin:0 0 12pt; }
 
 /* ---------- Code / identifiers ---------- */
-code{ font:8.8pt/1.3 "Courier New", monospace; color:#188038; }
+code, pre{ font-family:"DejaVu Sans Mono", Menlo, Consolas, monospace; color:#3c4043; }
+code{ font-size:0.86em; }
+pre{ font-size:7.8pt; line-height:1.4; white-space:pre-wrap; margin:0 0 8pt; }
 
 /* ---------- Footnotes (place at the end of the section they belong to) ---------- */
 sup.fn{ font-size:7pt; line-height:0; }
@@ -185,12 +195,25 @@ sup.fn{ font-size:7pt; line-height:0; }
 <h3 id="s2-2-2">2.2.2 Example behaviour</h3>
 <figure>
   <div class="transcript">
-    <div class="who">User</div>
-    <p>…</p>
-    <div class="who">System</div>
-    <p>…</p>
+    <div class="t-title">Optional short title: what happens</div>
+    <div class="turn user"><div class="who">User</div><p>…</p></div>
+    <div class="gap">[…]</div>
+    <div class="turn ai"><div class="who">X 2.0 (reasoning)</div><p>… <mark>the sentence that proves the point</mark> …</p></div>
+    <div class="turn tool"><div class="who">Tool call</div><pre>tool_name(arg="…")</pre></div>
+    <div class="turn ai"><div class="who">X 2.0</div><p>…</p></div>
   </div>
+  <p class="t-note">Excerpt, shortened; […] marks cuts; highlights added.</p>
   <figcaption><span class="label">[Transcript 2.2.2.A]</span> <span class="lead">One concrete example.</span> Context, version used, and what to notice.</figcaption>
+</figure>
+
+<!-- Data or a flow rather than a conversation (two payloads, request and response): a Figure, cards of class "turn tool". -->
+<figure>
+  <div class="transcript">
+    <div class="turn tool"><div class="who">Path 1: browser pixel</div><pre>{"event_name": "Purchase", "event_id": "order_1001"}</pre></div>
+    <div class="turn tool"><div class="who">Path 2: server API</div><pre>{"event_name": "Purchase", "event_id": "order_1001", "action_source": "website"}</pre></div>
+    <div class="turn"><div class="who">Result</div><p>Both arrive; the shared <code>event_id</code> keeps one Purchase.</p></div>
+  </div>
+  <figcaption><span class="label">[Figure 2.2.2.B]</span> <span class="lead">One takeaway sentence.</span> What each card is and what to compare.</figcaption>
 </figure>
 
 <h2 id="s2-3">2.3 Conclusions</h2>

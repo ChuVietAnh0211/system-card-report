@@ -4,6 +4,12 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Changed
+
+- Transcripts now use one card per turn: plain small speaker labels, an accent border for the system being evaluated, tool calls and payloads in their own cards, `<mark>` highlights and a `.t-note` line under the box. The old all-caps labels and green Courier code are gone; code and JSON are grey monospace.
+- `references/structure-and-voice.md`: rules for transcript cards, and data or flow boxes are labelled `[Figure]`, never `[Table]`.
+- The sample report's transcript uses the new style.
+
 ## [1.1.0] - 2026-12-04
 
 ### Added

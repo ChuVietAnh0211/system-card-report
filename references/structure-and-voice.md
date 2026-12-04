@@ -79,8 +79,12 @@ Good takeaway titles state the finding: "Claude Mythos 5.2 outperforms all other
 - Light grid, no 3D, no gradients, white background.
 
 **Transcripts / quoted output**
-- Warm beige box (`.transcript`), speaker labels in bold small caps, then caption `[Transcript X.Y.A] …` below.
 - Use them to show *one concrete behaviour* that a number cannot show.
+- One card per turn: `.turn.user`, `.turn.ai` (the system being evaluated, accent border) and `.turn.tool` (tool calls, outputs, payloads). Plain, small speaker labels: "User", "X 2.0 (reasoning)", "Tool call". No all-caps labels.
+- Code, JSON and commands go in `<pre>` inside a tool card, in grey monospace. Never colour code.
+- Cut long turns with `[…]`, mark the sentence that proves the point with `<mark>`, and say so in a `.t-note` line under the box ("Excerpt, shortened; highlights added").
+- An optional `.t-title` names what happens; the caption `[Transcript X.Y.A] …` still goes below.
+- A box that shows data or a flow rather than a conversation (two payloads, a request and its response) is a `[Figure]`, built from tool cards. It is never a `[Table]`.
 
 ## 6. Voice and claims
 

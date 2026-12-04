@@ -4,6 +4,16 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/chart.py`: paired bars for two conditions (solid and hatched or light), diverging bars with signed labels, overlapping and stacked bars, sorted horizontal bars with an optional subset overlay, and line charts with log axes, point labels, error bars or shaded bands. Every type can add a dashed reference line, and bars can mark a truncated axis.
+- `references/charts.md`: which chart type fits which data shape, and the style rules all charts follow.
+- A gallery of the new chart types in the README.
+
+### Changed
+
+- `SKILL.md` step 5 picks the chart type from `references/charts.md` before drawing.
+
 ## [1.0.1] - 2026-12-04
 
 ### Security

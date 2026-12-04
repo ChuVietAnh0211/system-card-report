@@ -9,7 +9,7 @@ Nearby cases: fewer than 2 evaluation areas → docs skill; decks or dashboards 
 
 **When rules conflict:** hard floors, even when asked: never invent facts; never put Anthropic's name, logo or "System Card" on the cover or title of a non-Anthropic report (the body may name Anthropic or Claude; asked for it: use "Báo cáo đánh giá" / "Evaluation report" and say so in step 8); never table text below 9pt (inline or CSS). Otherwise: the user's explicit request (wording, colours, order of area sections, page limit) > this file > `references/structure-and-voice.md` > template defaults. Dropping a skeleton part (executive summary, numbering, captions, limitations) needs an explicit request; warn that it breaks the system-card format, and report it in step 8. Two rules of equal rank: keep the one that leaves the reader's takeaway correct; name it in step 8.
 
-Files: `references/structure-and-voice.md` (content rules and checklist; **read it first**), `assets/template.html` (CSS plus one example of each component), `scripts/build_pdf.py`, `scripts/bar_chart.py`.
+Files: `references/structure-and-voice.md` (content rules and checklist; **read it first**), `assets/template.html` (CSS plus one example of each component), `scripts/build_pdf.py`, `scripts/bar_chart.py`, `scripts/chart.py`.
 
 ## Workflow
 
@@ -44,8 +44,8 @@ Files: `references/structure-and-voice.md` (content rules and checklist; **read 
    - Use calibrated language ("we believe" / "chúng tôi cho rằng"); never claim more certainty than the data gives.
    - Output: every section filled, no empty `<section>` (chart figures wait for step 5).
 
-5. **Charts.** Chart comparisons of 3+ values; exact figures go in tables, one or two numbers in prose. For each bar chart write `<out>/<fig>.json` (keys in the script's docstring) and run
-   `python3 <skill>/scripts/bar_chart.py <out>/<fig>.json <out>/<fig>.svg`, then paste the SVG inline in the `<figure>` (not `<img>`: it loses the font). Put the direction in `y_label` ("Điểm (↓ tốt hơn)"); for counts set a whole-number `y_step` per panel. For other chart types, or if the script fails, hand-write inline SVG: white background, light grid, value labels, error bars only when the data has uncertainty, the same entity colours, Poppins labels. Output: an inline SVG in every chart figure.
+5. **Charts.** Chart comparisons of 3+ values; exact figures go in tables, one or two numbers in prose. Pick the type from `references/charts.md`, write `<out>/<fig>.json` and run
+   `python3 <skill>/scripts/<bar_chart|chart>.py <out>/<fig>.json <out>/<fig>.svg`, then paste the SVG inline in the `<figure>` (not `<img>`: it loses the font). Put the direction in `y_label` ("Điểm (↓ tốt hơn)"); for counts set a whole-number `y_step` per panel. If none fits or the script fails, hand-write inline SVG: white background, light grid, value labels, error bars only when the data has uncertainty, the same entity colours, Poppins labels. Output: an inline SVG in every chart figure.
 
 6. **Render.** `python3 <skill>/scripts/build_pdf.py <out>/<slug>.html <out>/<slug>.pdf`. Offline: render anyway and say the web fonts fell back. Install nothing. If the render fails (missing Chrome or `pdftotext` counts), deliver the HTML with the exact error and the command that will make the PDF once fixed. Output: `<out>/<slug>.pdf`.
 

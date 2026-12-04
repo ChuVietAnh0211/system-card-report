@@ -55,7 +55,7 @@ The skill works through 8 steps:
 2. **Outline.** It posts the outline and colour map in chat, and waits for your OK if there are more than 4 evaluation sections.
 3. **Build the HTML** from `assets/template.html`.
 4. **Write the sections**, with the executive summary last.
-5. **Draw the charts** with `scripts/bar_chart.py`.
+5. **Draw the charts**, picking the type from the shape of the data (`references/charts.md`) and drawing it with `scripts/bar_chart.py` or `scripts/chart.py`.
 6. **Render the PDF** with `scripts/build_pdf.py`.
 7. **Check every page** and compare every number against the source.
 8. **Report back** with the file paths, anything marked `[TBD]`, anything it could not verify, and every number it computed itself.
@@ -70,7 +70,7 @@ Reports estimated under 8 pages use a short variant without the TOC and appendix
 
 ## Using the scripts on their own
 
-Both scripts run without Claude.
+The scripts run without Claude.
 
 **Render a PDF with a table of contents:**
 
@@ -101,6 +101,23 @@ python3 scripts/bar_chart.py fig-2-1.json fig-2-1.svg
 
 Paste the SVG inline inside the HTML `<figure>`; don't use `<img>`, which loses the fonts. For counts, set a whole-number `y_step` so the axis shows no fractional ticks. The full list of keys is in the docstring at the top of `bar_chart.py`.
 
+**Draw other chart types:**
+
+```bash
+python3 scripts/chart.py fig-3-2.json fig-3-2.svg
+```
+
+`chart.py` takes the same keys plus `"type"`:
+
+- `"bars"`: paired bars for two conditions (solid and hatched), or diverging bars around 0 with signed labels.
+- `"stacked"`: overlapping bars for cumulative budgets (k = 1, 10, 15), or stacked parts of a whole.
+- `"hbar"`: sorted horizontal bars for long category names, with an optional dark subset over a grey total.
+- `"line"`: lines on a linear or log x axis, with point labels, error bars or a shaded band.
+
+Any type can add a dashed reference line (`"ref_line"`). [`references/charts.md`](references/charts.md) maps each data shape to a type.
+
+![Six chart types made with chart.py from fictional data](docs/charts.png)
+
 ## Repository layout
 
 ```
@@ -108,7 +125,9 @@ SKILL.md                          instructions for Claude: the 8 steps, conflict
 references/structure-and-voice.md report skeleton, summary pattern, numbering, captions, voice, checklist
 assets/template.html              all the CSS plus one example of each component (cover, table, figure, transcript, footnote)
 scripts/build_pdf.py              HTML → PDF, fills in TOC page numbers
+references/charts.md              which chart type fits which data, and the chart style rules
 scripts/bar_chart.py              JSON → SVG bar chart
+scripts/chart.py                  JSON → SVG paired, diverging, stacked, horizontal and line charts
 docs/                             README images and the sample report (not used by the skill)
 ```
 

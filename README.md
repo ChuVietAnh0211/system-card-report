@@ -112,6 +112,10 @@ scripts/bar_chart.py              JSON → SVG bar chart
 docs/                             README images and the sample report (not used by the skill)
 ```
 
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for what goes where and the checks to run.
+
 ## License
 
 [MIT](LICENSE)

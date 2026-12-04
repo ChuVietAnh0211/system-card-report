@@ -105,3 +105,7 @@ scripts/build_pdf.py              HTML → PDF, fills in TOC page numbers
 scripts/bar_chart.py              JSON → SVG bar chart
 docs/                             README images and the sample report (not used by the skill)
 ```
+
+## License
+
+[MIT](LICENSE)

@@ -1,5 +1,11 @@
 # system-card-report
 
+[![Release](https://img.shields.io/github/v/release/sandevastated/system-card-report)](https://github.com/sandevastated/system-card-report/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/sandevastated/system-card-report)](LICENSE)
+[![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-d97757)](https://claude.com/claude-code)
+![Python 3](https://img.shields.io/badge/python-3-3776ab?logo=python&logoColor=white)
+![Output: PDF](https://img.shields.io/badge/output-PDF-555)
+
 A [Claude Code](https://claude.com/claude-code) skill that writes and renders long, formal evaluation reports in the style of the "System Card" PDFs that Anthropic publishes. You bring the data and findings; the skill turns them into a PDF with:
 
 - a cover, an executive summary, and a table of contents with real page numbers

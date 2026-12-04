@@ -1,107 +1,107 @@
 # system-card-report
 
-Skill cho [Claude Code](https://claude.com/claude-code) để viết và xuất báo cáo đánh giá dài, trang trọng theo cách trình bày của các "System Card" PDF mà Anthropic công bố. Bạn đưa dữ liệu và kết quả đánh giá, skill dựng thành một file PDF gồm:
+A [Claude Code](https://claude.com/claude-code) skill that writes and renders long, formal evaluation reports in the style of the "System Card" PDFs that Anthropic publishes. You bring the data and findings; the skill turns them into a PDF with:
 
-- bìa, tóm tắt điều hành, mục lục có số trang thật
-- các phần đánh số kiểu thập phân (1, 1.1, 1.1.1)
-- bảng nền đầu đen, số tốt nhất in đậm, tốt nhì gạch chân, kèm sai số `± …`
-- biểu đồ cột dạng small multiples, mỗi đối tượng một màu cố định xuyên suốt báo cáo
-- chú thích hình `[Figure X.Y.A]` mở đầu bằng một câu kết luận in đậm
-- giọng văn thận trọng ("chúng tôi cho rằng"), phần giới hạn và kết luận riêng
+- a cover, an executive summary, and a table of contents with real page numbers
+- decimal-numbered sections (1, 1.1, 1.1.1)
+- black-header tables, with the best result in bold, the second best underlined, and `± …` uncertainty
+- small-multiple bar charts, with one fixed colour per entity across the whole report
+- figure captions such as `[Figure X.Y.A]` that open with a bold takeaway sentence
+- a calibrated voice ("we believe"), plus separate limitations and conclusions
 
-![Bìa, tóm tắt điều hành và hai trang kết quả của báo cáo mẫu tiếng Anh](docs/preview.png)
+![Cover, executive summary and two results pages from the sample report](docs/preview.png)
 
-Xem trọn báo cáo mẫu 14 trang (tiếng Anh): [docs/sample-report.pdf](docs/sample-report.pdf). Ứng dụng "Lumen 2.0", "Example Co." và mọi số liệu trong đó đều là giả lập. Báo cáo viết theo ngôn ngữ của yêu cầu: nhờ bằng tiếng Việt thì ra tiếng Việt, kể cả dấu thập phân (`0,19%`).
+Read the full 14-page sample report: [docs/sample-report.pdf](docs/sample-report.pdf). "Lumen 2.0", "Example Co." and every figure in it are fictional. Reports are written in the language of the request: ask in Vietnamese and you get a Vietnamese report, decimal commas included (`0,19%`).
 
-Repo này không liên quan tới Anthropic. Skill chỉ mượn cách trình bày; nó không bao giờ đặt tên, logo của Anthropic hay chữ "System Card" lên bìa báo cáo của bạn.
+This repository is not affiliated with Anthropic. The skill borrows the layout only; it never puts Anthropic's name, logo or the words "System Card" on the cover of your report.
 
-## Khi nào skill tự chạy
+## When the skill runs
 
-Claude dùng skill khi bạn nhờ viết báo cáo "giống system card", "format báo cáo như Anthropic", "báo cáo đánh giá", evaluation report, model/product card, benchmark report, đánh giá rủi ro, hoặc một bản review có từ 2 phần đánh giá trở lên so với một mốc so sánh.
+Claude uses the skill when you ask for a report "like a system card", an evaluation report, a model or product card, a benchmark report, a risk or safety assessment, or a review that compares two or more evaluation areas against a baseline. Vietnamese requests such as "giống system card", "format báo cáo như Anthropic" or "báo cáo đánh giá" trigger it too.
 
-Skill không dùng cho memo ngắn, review một trang, cập nhật tiến độ, slide, dashboard hay chấm điểm bản nháp.
+It is not meant for short memos, one-page reviews, status updates, slide decks, dashboards, or scoring a draft.
 
-## Cài đặt
+## Installation
 
 ```bash
 git clone https://github.com/ChuVietAnh0211/system-card-report.git ~/.claude/skills/system-card-report
 ```
 
-Cần có trên máy:
+Requirements:
 
-| Công cụ | Dùng để | Ghi chú |
+| Tool | Used for | Notes |
 |---|---|---|
-| Python 3 | chạy hai script | không cần thư viện ngoài |
-| Google Chrome hoặc Chromium ≥ 131 | in HTML ra PDF | đặt `CHROME=/đường/dẫn/chrome` nếu script không tự tìm thấy |
-| poppler-utils (`pdftotext`, `pdftoppm`) | dò số trang cho mục lục, xuất ảnh trang để kiểm tra | `sudo apt install poppler-utils` hoặc `brew install poppler` |
+| Python 3 | running the two scripts | standard library only |
+| Google Chrome or Chromium ≥ 131 | printing HTML to PDF | set `CHROME=/path/to/chrome` if the script can't find it |
+| poppler-utils (`pdftotext`, `pdftoppm`) | finding TOC page numbers, rendering pages for the layout check | `sudo apt install poppler-utils` or `brew install poppler` |
 
-Font Lora và Poppins tải từ Google Fonts; khi không có mạng, PDF vẫn xuất được nhưng dùng font dự phòng.
+The Lora and Poppins fonts load from Google Fonts. Offline, the PDF still renders, with fallback fonts.
 
-## Cách dùng
+## Usage
 
-Trong Claude Code, chỉ cần nói ví dụ:
+In Claude Code, ask for example:
 
-> Viết báo cáo đánh giá giống system card từ dữ liệu trong `ket-qua.xlsx`, so sánh bản 2.0 với 1.4.
+> Write a system-card style evaluation report from the data in `results.xlsx`, comparing version 2.0 with 1.4.
 
-Skill đi qua 8 bước:
+The skill works through 8 steps:
 
-1. **Thu thập dữ liệu.** Thiếu dữ liệu cốt lõi thì dừng lại hỏi; thiếu ngày hay tên tổ chức thì hỏi một lần, sau đó đánh dấu `[TBD: …]`.
-2. **Lập dàn ý.** Gửi dàn ý và bảng màu vào chat; quá 4 phần đánh giá thì chờ bạn đồng ý.
-3. **Dựng HTML** từ `assets/template.html`.
-4. **Viết nội dung**, viết phần tóm tắt sau cùng.
-5. **Vẽ biểu đồ** bằng `scripts/bar_chart.py`.
-6. **Xuất PDF** bằng `scripts/build_pdf.py`.
-7. **Kiểm tra từng trang** và đối chiếu mọi con số với nguồn.
-8. **Báo lại** đường dẫn file, các mục `[TBD]`, những gì chưa kiểm được và những số skill tự tính.
+1. **Gather the material.** If core data is missing, it stops and asks. A missing date or organisation name is asked once, then marked `[TBD: …]`.
+2. **Outline.** It posts the outline and colour map in chat, and waits for your OK if there are more than 4 evaluation sections.
+3. **Build the HTML** from `assets/template.html`.
+4. **Write the sections**, with the executive summary last.
+5. **Draw the charts** with `scripts/bar_chart.py`.
+6. **Render the PDF** with `scripts/build_pdf.py`.
+7. **Check every page** and compare every number against the source.
+8. **Report back** with the file paths, anything marked `[TBD]`, anything it could not verify, and every number it computed itself.
 
-Một trang kết quả điển hình: kết luận đứng trước, rồi bảng và biểu đồ, mỗi hình có chú thích mở đầu bằng câu kết luận in đậm.
+A typical results page leads with the verdict, then shows the figures; each caption opens with its takeaway in bold.
 
-<img src="docs/page-results.png" alt="Trang kết quả: tóm tắt, cách đo và biểu đồ độ trễ p95 theo khu vực" width="560">
+<img src="docs/page-results.png" alt="Results page: summary, method and a p95 latency chart by region" width="560">
 
-Báo cáo được lưu trong `report/` ở thư mục đang làm việc. Nếu thư mục đó chứa dữ liệu nguồn (ví dụ một vault Obsidian hay git repo) thì báo cáo chuyển sang `~/Documents/reports/<tên>/`, trừ khi bạn đồng ý lưu ngay tại đó sau một lần cảnh báo.
+Reports are saved to `report/` in the working folder. If that folder holds the source data (for example an Obsidian vault or a git repository), the report goes to `~/Documents/reports/<name>/` instead, unless you agree to save it there after one warning.
 
-Báo cáo dưới 8 trang dùng bản ngắn, bỏ mục lục và phụ lục. Muốn ra Word hoặc Google Docs thì skill giữ nguyên khung và chuyển việc tạo file cho skill docx/docs.
+Reports estimated under 8 pages use a short variant without the TOC and appendix. If you want Word or Google Docs, the skill keeps the same structure and hands file creation to the docx or docs skill.
 
-## Dùng hai script riêng
+## Using the scripts on their own
 
-Hai script chạy độc lập, không cần Claude.
+Both scripts run without Claude.
 
-**Xuất PDF có mục lục:**
+**Render a PDF with a table of contents:**
 
 ```bash
-python3 scripts/build_pdf.py bao-cao.html bao-cao.pdf
+python3 scripts/build_pdf.py report.html report.pdf
 ```
 
-Script in HTML hai lượt: lượt đầu để biết mỗi tiêu đề nằm ở trang nào, lượt sau điền số trang thật vào `<nav id="toc"></nav>`. Nếu HTML không có thẻ `<nav>` đó thì script bỏ qua mục lục. Đặt `TOC_DEPTH=3` để mục lục chỉ lấy tới cấp 3.
+The script prints the HTML twice: the first pass finds the page each heading lands on, and the second writes the real page numbers into `<nav id="toc"></nav>`. If the HTML has no such `<nav>`, the TOC is skipped. Set `TOC_DEPTH=3` to list headings down to level 3 only.
 
-**Vẽ biểu đồ cột ra SVG:**
+**Draw a bar chart as SVG:**
 
 ```bash
-python3 scripts/bar_chart.py hinh-2-1.json hinh-2-1.svg
+python3 scripts/bar_chart.py fig-2-1.json fig-2-1.svg
 ```
 
 ```json
 {
-  "series": ["Bản 1.3", "Bản 1.4", "Bản 2.0"],
-  "y_label": "Điểm (↓ tốt hơn)",
+  "series": ["v1.3", "v1.4", "v2.0"],
+  "y_label": "Score (↓ better)",
   "columns": 3,
   "decimals": 2,
   "panels": [
-    {"title": "Gian lận", "values": [1.12, 1.09, 1.10], "errors": [0.02, 0.02, 0.03],
+    {"title": "Fraud", "values": [1.12, 1.09, 1.10], "errors": [0.02, 0.02, 0.03],
      "y_min": 1.0, "y_max": 1.15, "y_step": 0.05}
   ]
 }
 ```
 
-Dán SVG thẳng vào trong `<figure>` của HTML, không dùng `<img>` (sẽ mất font). Với số đếm, đặt `y_step` là số nguyên để trục không hiện số lẻ. Danh sách khoá đầy đủ nằm ở docstring đầu file `bar_chart.py`.
+Paste the SVG inline inside the HTML `<figure>`; don't use `<img>`, which loses the fonts. For counts, set a whole-number `y_step` so the axis shows no fractional ticks. The full list of keys is in the docstring at the top of `bar_chart.py`.
 
-## Cấu trúc repo
+## Repository layout
 
 ```
-SKILL.md                          hướng dẫn cho Claude: 8 bước, quy tắc khi xung đột, các biến thể
-references/structure-and-voice.md khung báo cáo, mẫu tóm tắt, cách đánh số, chú thích, giọng văn, checklist
-assets/template.html              toàn bộ CSS và một ví dụ tiếng Anh cho mỗi thành phần (bìa, bảng, hình, transcript, chú thích)
-scripts/build_pdf.py              HTML → PDF, điền số trang mục lục
-scripts/bar_chart.py              JSON → biểu đồ cột SVG
-docs/                             ảnh minh hoạ và báo cáo mẫu cho README (skill không dùng tới)
+SKILL.md                          instructions for Claude: the 8 steps, conflict rules, variants
+references/structure-and-voice.md report skeleton, summary pattern, numbering, captions, voice, checklist
+assets/template.html              all the CSS plus one example of each component (cover, table, figure, transcript, footnote)
+scripts/build_pdf.py              HTML → PDF, fills in TOC page numbers
+scripts/bar_chart.py              JSON → SVG bar chart
+docs/                             README images and the sample report (not used by the skill)
 ```

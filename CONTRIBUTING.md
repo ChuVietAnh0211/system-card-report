@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in improving system-card-report. Bug reports, fixes and small focused improvements are all welcome.
+Thanks for your interest in improving system-card-report. Bug reports, fixes and small focused improvements are all welcome. Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Reporting a problem
 

@@ -17,8 +17,9 @@ Please remove any confidential data from screenshots and snippets before posting
 
 1. Fork the repository and create a branch from `main`.
 2. Make your change, keeping it focused on one problem.
-3. Run the checks below.
-4. Open a pull request that explains what was wrong, what you changed, and how you checked it. Before/after page images help a lot for layout changes.
+3. If users would notice the change, add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+4. Run the checks below.
+5. Open a pull request that explains what was wrong, what you changed, and how you checked it. Before/after page images help a lot for layout changes.
 
 ### What goes where
 

@@ -19,5 +19,6 @@
 
 - [ ] `SKILL.md` stays short: new rules replace or sharpen old ones where possible
 - [ ] No new Python dependencies
+- [ ] `CHANGELOG.md` has a line under `[Unreleased]` (if users would notice the change)
 - [ ] No Anthropic name, logo or "System Card" title in the template, examples or sample output
 - [ ] No confidential data in screenshots or samples

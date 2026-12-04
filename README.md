@@ -114,7 +114,7 @@ docs/                             README images and the sample report (not used 
 
 ## Contributing
 
-Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for what goes where and the checks to run.
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for what goes where and the checks to run. Changes in each release are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

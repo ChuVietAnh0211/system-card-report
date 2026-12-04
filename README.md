@@ -24,7 +24,7 @@ It is not meant for short memos, one-page reviews, status updates, slide decks, 
 ## Installation
 
 ```bash
-git clone https://github.com/ChuVietAnh0211/system-card-report.git ~/.claude/skills/system-card-report
+git clone https://github.com/sandevastated/system-card-report.git ~/.claude/skills/system-card-report
 ```
 
 Requirements:

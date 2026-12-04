@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest a new component, chart option, variant or rule.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the report you were trying to make and what got in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: The change you have in mind. A sketch, screenshot or example from another report helps.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This does not need new Python dependencies, or I explain why it should.
+        - label: This does not add Anthropic's name, logo or the title "System Card" to the template or output.

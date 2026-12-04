@@ -1,0 +1,64 @@
+name: Bug report
+description: A report, chart or PDF came out wrong, or a script failed.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please remove any confidential data from prompts, screenshots and snippets; a fictional example is fine.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - Report content or structure (what Claude wrote)
+        - Layout or styling (template.html)
+        - PDF rendering or table of contents (build_pdf.py)
+        - Charts (bar_chart.py)
+        - Skill workflow (SKILL.md steps, questions, file locations)
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: What you asked
+      description: The prompt you gave Claude, or the command you ran.
+      placeholder: Write a system-card style evaluation report from results.xlsx, comparing 2.0 with 1.4.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include the error message, a page screenshot, or the relevant HTML snippet.
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Ubuntu 24.04 / macOS 15 / Windows 11
+  - type: input
+    id: chrome
+    attributes:
+      label: Chrome or Chromium version
+      description: Output of `google-chrome --version` or `chromium --version`.
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: Output of `python3 --version`.
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      description: Release tag or commit hash.
+      placeholder: v1.0.0

@@ -4,6 +4,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-04
+
 ### Changed
 
 - Transcripts now use one card per turn: plain small speaker labels, an accent border for the system being evaluated, tool calls and payloads in their own cards, `<mark>` highlights and a `.t-note` line under the box. The old all-caps labels and green Courier code are gone; code and JSON are grey monospace.
@@ -46,7 +48,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - README with install steps, usage, preview images and a fictional 14-page sample report (`docs/sample-report.pdf`).
 - MIT license.
 
-[Unreleased]: https://github.com/sandevastated/system-card-report/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/sandevastated/system-card-report/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/sandevastated/system-card-report/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/sandevastated/system-card-report/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/sandevastated/system-card-report/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sandevastated/system-card-report/releases/tag/v1.0.0

@@ -41,7 +41,7 @@ Requirements:
 | Google Chrome or Chromium ≥ 131 | printing HTML to PDF | set `CHROME=/path/to/chrome` if the script can't find it |
 | poppler-utils (`pdftotext`, `pdftoppm`) | finding TOC page numbers, rendering pages for the layout check | `sudo apt install poppler-utils` or `brew install poppler` |
 
-The Lora and Poppins fonts load from Google Fonts. Offline, the PDF still renders, with fallback fonts.
+The Lora and Poppins fonts load from Google Fonts. Vietnamese reports (`<html lang="vi">`) use Be Vietnam Pro in place of Poppins, which has no Vietnamese tone marks. Offline, the PDF still renders, with fallback fonts.
 
 ## Usage
 

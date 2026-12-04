@@ -33,14 +33,14 @@ Files: `references/structure-and-voice.md` (content rules and checklist; **read 
    - `cp <skill>/assets/template.html <out>/<slug>.html`, keep the whole `<style>` block, replace the body; copy component markup from it.
    - Cover title: at most 3 lines (about 18 characters each); place the `<br>` yourself so no line holds one word, and shorten the title if needed. The cover names the user's org; title e.g. "Báo cáo đánh giá: …".
    - Each top-level section is `<section class="chapter">` with an `<h1>` (forces a page break). Headings carry their number in the text: `<h2 id="s2-1">2.1 …</h2>`.
-   - Keep `<nav id="toc"></nav>` empty — the build script fills it.
+   - Leave `<nav id="toc"></nav>` empty for the build script.
    - Tables: mark best `class="best"`, second `class="second"`, uncertainty as `0,19% (± 0,05%)`.
    - Captions: `<figcaption><span class="label">[Figure X.Y.A]</span> <span class="lead">Takeaway sentence.</span> How to read it…</figcaption>`.
    - Output: `<out>/<slug>.html` with the cover and numbered headings, sections still empty.
 
 4. **Write the body sections first, executive summary last.**
-   - Executive summary: a compression of the sections, same order, one paragraph per area, area name in bold, verdict → comparison → "However," caveat → action. No bullets. No baseline: say so. No caveat in the data: drop that sentence. Action only if the user or the data gives one, else `[TBD: action]`. Never invent any of these.
-   - Language: the main language of the user's request, with its decimal mark (`0,19%` vs `0.19%`); caption labels stay `[Figure]`, `[Table]`, `[Transcript]`; translate the template's fixed headings and the "However," pivot ("Tuy nhiên,").
+   - Executive summary: a compression of the sections, same order, one paragraph per area, area name in bold, verdict → comparison → "However," caveat → action. No bullets. No baseline: say so. No caveat in the data: drop that sentence. Action only if the user or the data gives one, else `[TBD: action]`.
+   - Language: the main language of the user's request, with its decimal mark (`0,19%` vs `0.19%`); caption labels stay `[Figure]`, `[Table]`, `[Transcript]`; translate the template's fixed headings and the "However," pivot ("Tuy nhiên,"); set `<html lang>` too (`vi` swaps Poppins (no Vietnamese marks) for Be Vietnam Pro).
    - Use calibrated language ("we believe" / "chúng tôi cho rằng"); never claim more certainty than the data gives.
    - Output: every section filled, no empty `<section>` (chart figures wait for step 5).
 
@@ -56,9 +56,9 @@ Files: `references/structure-and-voice.md` (content rules and checklist; **read 
    - After two fix passes, or if you can't view the page images, list what is still unchecked as unverified in step 8.
    - Output: the fixed PDF.
 
-8. **Report.** Output: one chat message saying where the PDF and HTML are, what is marked `[TBD]` or unverified, any rule conflict you resolved, and every number you derived yourself (re-counted or computed, not stated in the source) so they can check it.
+8. **Report.** Output: one chat message saying where the PDF and HTML are, what is marked `[TBD]` or unverified, any rule conflict you resolved, and every number you derived yourself (not stated in the source) so they can check it.
 
 ## Variants
 
-- **Short report (< 8 pages, or 1 evaluation area when the user asks for this look; allowed exception):** say in step 8 that it was chosen; keep cover, executive summary and numbered sections; drop the TOC (delete the `<nav>`; `build_pdf.py` then skips it) and the appendix. If it renders at 8+ pages, put `<nav id="toc"></nav>` back and re-run step 6.
+- **Short report (< 8 pages, or 1 evaluation area when the user asks for this look; allowed exception):** say in step 8 that it was chosen; keep cover, executive summary and numbered sections; drop the TOC (delete the `<nav>`) and the appendix. If it renders at 8+ pages, put `<nav id="toc"></nav>` back and re-run step 6.
 - **User wants Word or Google Docs:** keep the executive summary, numbered sections, captions and limitations, and use the docx or docs skill: charts as PNG made from the SVG, bold for best, underline for second, the format's own TOC, headings and captions numbered by hand if the format can't. Say in step 8 what was lost, and offer the PDF too.

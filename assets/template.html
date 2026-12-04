@@ -5,13 +5,15 @@
 <title>Evaluation Report: Product X 2.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    System-card report style. Letter page, single column.
-   Body: Lora (serif). Headings, cover wordmark: Poppins (sans).
+   Body: Lora (serif). Headings, cover wordmark: Poppins (sans),
+   or Be Vietnam Pro when <html lang="vi">: Poppins has no Vietnamese glyphs.
    ============================================================ */
 :root{
+  --sans:"Poppins", sans-serif;
   --ink:#141413;        /* body text, table header */
   --muted:#5f6368;      /* h3/h4, captions secondary */
   --rule:#141413;
@@ -24,6 +26,9 @@
   /* Entity colours: keep the SAME mapping in every chart of a report */
   --c1:#2f6fde; --c2:#f0a30a; --c3:#1aa57a; --c4:#ec6a3f; --c5:#8b62d9; --c6:#7f8a96;
 }
+/* Vietnamese: Poppins lacks the stacked tone marks (ự, ế, ỗ), so swap the sans font. Charts too. */
+:root:lang(vi){ --sans:"Be Vietnam Pro", sans-serif; }
+:lang(vi) svg{ font-family:var(--sans); }
 @page{
   size: Letter;
   margin: 0.9in 1in 0.85in 1in;
@@ -42,15 +47,15 @@ strong,b{ font-weight:700; }
 /* ---------- Cover ---------- */
 .cover{ height:11in; width:8.5in; position:relative; page-break-after:always; break-after:page; }
 .cover .wordmark{ position:absolute; top:1.35in; left:0.85in;
-  font:600 17pt/1 "Poppins", sans-serif; letter-spacing:.06em; text-transform:uppercase; }
+  font:600 17pt/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; }
 .cover h1.title{ position:absolute; top:4.2in; left:0.85in; right:0.9in; margin:0;
   font:400 46pt/1.1 "Lora", serif; letter-spacing:-.005em; }
 .cover .date{ position:absolute; top:8.75in; left:0.75in; font:400 11pt "Lora", serif; }
 .cover .rule{ position:absolute; top:9.3in; left:0.75in; width:5.25in; border-top:0.75pt solid #9a9a9a; }
-.cover .site{ position:absolute; top:9.65in; left:0.75in; font:500 8.5pt "Poppins", sans-serif; }
+.cover .site{ position:absolute; top:9.65in; left:0.75in; font:500 8.5pt var(--sans); }
 
 /* ---------- Headings ---------- */
-h1,h2,h3,h4,h5{ font-family:"Poppins", sans-serif; color:var(--ink); break-after:avoid; page-break-after:avoid; }
+h1,h2,h3,h4,h5{ font-family:var(--sans); color:var(--ink); break-after:avoid; page-break-after:avoid; }
 h1{ font-weight:600; font-size:14.5pt; margin:0 0 14pt; }
 section.chapter{ break-before:page; page-break-before:always; }
 h2{ font-weight:500; font-size:12.5pt; margin:22pt 0 9pt; }
@@ -92,13 +97,13 @@ table.data.light th{ background:#f1ede4; color:var(--ink); border-color:#8a8a8a;
 table.data.light td{ border-color:#8a8a8a; }
 
 /* ---------- Transcript: one card per turn ---------- */
-.transcript{ font:8.6pt/1.45 "Poppins", sans-serif; color:#2b2b2b; }
-.transcript .t-title{ font:600 12pt/1.25 "Poppins", sans-serif; color:var(--ink); margin:0 0 7pt; }
+.transcript{ font:8.6pt/1.45 var(--sans); color:#2b2b2b; }
+.transcript .t-title{ font:600 12pt/1.25 var(--sans); color:var(--ink); margin:0 0 7pt; }
 .transcript .turn{ background:var(--turn-bg); border:0.6pt solid var(--turn-bd); border-left:2.2pt solid var(--c6);
   border-radius:2pt; padding:5pt 9pt 3pt; margin:0 0 5pt; break-inside:avoid; }
 .transcript .turn.ai{ border-left-color:var(--c4); }   /* the system being evaluated */
 .transcript .turn.tool{ background:var(--note-bg); border-color:var(--note-bd); border-left-color:#c2b28c; }
-.transcript .who{ font:500 7pt "Poppins", sans-serif; color:var(--muted); margin:0 0 2pt; }
+.transcript .who{ font:500 7pt var(--sans); color:var(--muted); margin:0 0 2pt; }
 .transcript p{ margin:0 0 4pt; }
 .transcript .gap{ color:var(--muted); margin:0 0 4pt 2pt; }   /* […] between turns */
 .transcript mark{ background:#fde6a8; color:inherit; padding:0 1pt; }
@@ -126,9 +131,9 @@ sup.fn{ font-size:7pt; line-height:0; }
 .pagebreak{ break-before:page; page-break-before:always; }
 .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:10pt 16pt; }
 .grid-3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10pt 12pt; }
-.legend{ display:flex; justify-content:center; gap:14pt; font:400 7.5pt "Poppins", sans-serif; margin-bottom:6pt; }
+.legend{ display:flex; justify-content:center; gap:14pt; font:400 7.5pt var(--sans); margin-bottom:6pt; }
 .legend i{ display:inline-block; width:8pt; height:8pt; margin-right:4pt; vertical-align:-1pt; }
-.fig-title{ text-align:center; font:500 12pt "Poppins", sans-serif; margin-bottom:4pt; }
+.fig-title{ text-align:center; font:500 12pt var(--sans); margin-bottom:4pt; }
 </style>
 </head>
 <body>

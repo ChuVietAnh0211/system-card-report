@@ -4,6 +4,10 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Fixed
+
+- Vietnamese reports: headings, labels and charts used Poppins, which has no Vietnamese tone marks, so letters such as ự, ế and ỗ fell back to another font and looked out of place. With `<html lang="vi">` the template now switches the sans font to Be Vietnam Pro, charts included. `SKILL.md` step 4 says to set `lang`.
+
 ## [1.1.1] - 2026-12-04
 
 ### Changed

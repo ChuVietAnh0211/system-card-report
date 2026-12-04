@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Báo cáo đánh giá: Sản phẩm X 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   System-card report style. Letter page, single column.
+   Body: Lora (serif). Headings, cover wordmark: Poppins (sans).
+   ============================================================ */
+:root{
+  --ink:#141413;        /* body text, table header */
+  --muted:#5f6368;      /* h3/h4, captions secondary */
+  --rule:#141413;
+  --link:#1155cc;
+  --grid:#d9d9d9;
+  --note-bg:#f6f1e7;    /* transcript box */
+  --note-bd:#e2dacb;
+  /* Entity colours: keep the SAME mapping in every chart of a report */
+  --c1:#2f6fde; --c2:#f0a30a; --c3:#1aa57a; --c4:#ec6a3f; --c5:#8b62d9; --c6:#7f8a96;
+}
+@page{
+  size: Letter;
+  margin: 0.9in 1in 0.85in 1in;
+  @bottom-right{ content: counter(page); font: 9pt "Lora", serif; color: var(--ink); }
+}
+@page :first{ margin:0; @bottom-right{ content:none; } }
+
+*{ box-sizing:border-box; }
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{ margin:0; color:var(--ink); background:#fff;
+  font:10.5pt/1.52 "Lora", Georgia, serif; }
+a{ color:var(--link); text-decoration:underline; }
+p{ margin:0 0 11pt; }
+strong,b{ font-weight:700; }
+
+/* ---------- Cover ---------- */
+.cover{ height:11in; width:8.5in; position:relative; page-break-after:always; break-after:page; }
+.cover .wordmark{ position:absolute; top:1.35in; left:0.85in;
+  font:600 17pt/1 "Poppins", sans-serif; letter-spacing:.06em; text-transform:uppercase; }
+.cover h1.title{ position:absolute; top:4.2in; left:0.85in; right:0.9in; margin:0;
+  font:400 46pt/1.1 "Lora", serif; letter-spacing:-.005em; }
+.cover .date{ position:absolute; top:8.75in; left:0.75in; font:400 11pt "Lora", serif; }
+.cover .rule{ position:absolute; top:9.3in; left:0.75in; width:5.25in; border-top:0.75pt solid #9a9a9a; }
+.cover .site{ position:absolute; top:9.65in; left:0.75in; font:500 8.5pt "Poppins", sans-serif; }
+
+/* ---------- Headings ---------- */
+h1,h2,h3,h4,h5{ font-family:"Poppins", sans-serif; color:var(--ink); break-after:avoid; page-break-after:avoid; }
+h1{ font-weight:600; font-size:14.5pt; margin:0 0 14pt; }
+section.chapter{ break-before:page; page-break-before:always; }
+h2{ font-weight:500; font-size:12.5pt; margin:22pt 0 9pt; }
+h3{ font-weight:400; font-size:11.5pt; color:var(--muted); margin:18pt 0 8pt; }
+h4{ font-weight:400; font-size:10.5pt; color:var(--muted); margin:14pt 0 6pt; }
+h5{ font-weight:500; font-size:10pt; color:var(--muted); margin:12pt 0 5pt; }
+h1 + h2{ margin-top:6pt; }
+
+/* ---------- Table of contents (filled by scripts/build_pdf.py) ---------- */
+#toc{ break-before:page; break-after:page; font-size:9.6pt; line-height:1.6; }
+#toc .row{ display:flex; justify-content:space-between; gap:12pt; }
+#toc .row .pg{ flex:none; }
+#toc .l1{ font-weight:700; }
+#toc .l2{ padding-left:15pt; } #toc .l3{ padding-left:30pt; }
+#toc .l4{ padding-left:45pt; } #toc .l5{ padding-left:60pt; }
+
+/* ---------- Lists ---------- */
+ul,ol{ margin:0 0 11pt; padding-left:24pt; }
+li{ margin:0 0 3pt; padding-left:4pt; }
+li > strong:first-child{ font-weight:700; }
+
+/* ---------- Figures, tables, captions ---------- */
+figure{ margin:14pt 0 14pt; break-inside:avoid; page-break-inside:avoid; }
+figure img, figure svg{ display:block; max-width:100%; height:auto; margin:0 auto; }
+figcaption, .caption{ font-size:8.3pt; line-height:1.42; margin-top:5pt; }
+figcaption .label, .caption .label{ font-weight:700; }
+figcaption .lead, .caption .lead{ font-weight:700; }
+
+table.data{ width:100%; border-collapse:collapse; font-size:9pt; line-height:1.35; }
+table.data th{ background:var(--ink); color:#fff; font-weight:700; text-align:left;
+  padding:6pt 7pt; border:0.75pt solid var(--ink); vertical-align:top; }
+table.data td{ padding:5pt 7pt; border:0.75pt solid var(--ink); vertical-align:top; }
+table.data td:first-child{ font-weight:700; }
+table.data td.num, table.data th.num{ text-align:center; }
+table.data .best{ font-weight:700; }
+table.data .second{ text-decoration:underline; }
+table.data tr.group td{ background:#efefef; font-weight:700; }
+table.data.light th{ background:#f1ede4; color:var(--ink); border-color:#8a8a8a; }
+table.data.light td{ border-color:#8a8a8a; }
+
+/* ---------- Transcript / quoted output box ---------- */
+.transcript{ background:var(--note-bg); border:0.75pt solid var(--note-bd);
+  padding:10pt 13pt; font-size:9pt; line-height:1.45; }
+.transcript .who{ font:600 7.8pt "Poppins", sans-serif; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--muted); margin:8pt 0 2pt; }
+.transcript .who:first-child{ margin-top:0; }
+.transcript p{ margin:0 0 6pt; }
+.transcript .redacted{ color:var(--muted); font-style:italic; }
+
+/* ---------- Key findings box (optional, use sparingly) ---------- */
+.keybox{ border-left:2.5pt solid var(--ink); padding:2pt 0 2pt 12pt; margin:0 0 12pt; }
+
+/* ---------- Code / identifiers ---------- */
+code{ font:8.8pt/1.3 "Courier New", monospace; color:#188038; }
+
+/* ---------- Footnotes (place at the end of the section they belong to) ---------- */
+sup.fn{ font-size:7pt; line-height:0; }
+.footnotes{ margin-top:18pt; font-size:8pt; line-height:1.4; break-inside:avoid; }
+.footnotes::before{ content:""; display:block; width:1.55in; border-top:0.75pt solid var(--rule); margin-bottom:6pt; }
+.footnotes p{ margin:0 0 3pt; }
+
+/* ---------- Helpers ---------- */
+.small{ font-size:9pt; }
+.nobreak{ break-inside:avoid; page-break-inside:avoid; }
+.pagebreak{ break-before:page; page-break-before:always; }
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:10pt 16pt; }
+.grid-3{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10pt 12pt; }
+.legend{ display:flex; justify-content:center; gap:14pt; font:400 7.5pt "Poppins", sans-serif; margin-bottom:6pt; }
+.legend i{ display:inline-block; width:8pt; height:8pt; margin-right:4pt; vertical-align:-1pt; }
+.fig-title{ text-align:center; font:500 12pt "Poppins", sans-serif; margin-bottom:4pt; }
+</style>
+</head>
+<body>
+
+<!-- ================= COVER ================= -->
+<div class="cover">
+  <div class="wordmark">TÊN TỔ CHỨC</div>
+  <h1 class="title no-toc">Báo cáo đánh giá:<br>Sản phẩm X 2.0</h1>
+  <div class="date">3 tháng 12, 2026</div>
+  <div class="rule"></div>
+  <div class="site">example.com</div>
+</div>
+
+<!-- ================= EXECUTIVE SUMMARY ================= -->
+<section class="exec">
+<h1 id="exec-summary">Tóm tắt điều hành</h1>
+<p>Sản phẩm X 2.0 là … (một đoạn: đối tượng báo cáo là gì, phát hành ở dạng nào, cho ai).</p>
+<p>Sản phẩm X 2.0 cải thiện rõ rệt về … (một câu kết luận tổng).</p>
+<p>Trong báo cáo này, chúng tôi trình bày kết quả đánh giá trước phát hành ở bốn lĩnh vực:</p>
+<p>Về <strong>độ ổn định</strong>, X 2.0 đạt 99,95% uptime, so với 99,80% của X 1.4. Tuy nhiên, … Chi tiết ở <a href="#s2">Mục 2</a>.</p>
+<p>Về <strong>hiệu năng</strong>, …</p>
+</section>
+
+<!-- ================= TABLE OF CONTENTS (auto-filled) ================= -->
+<nav id="toc"></nav>
+
+<!-- ================= 1 INTRODUCTION ================= -->
+<section class="chapter">
+<h1 id="s1">1 Giới thiệu</h1>
+<p>…</p>
+<h2 id="s1-1">1.1 Phạm vi và dữ liệu</h2>
+<p>…</p>
+</section>
+
+<!-- ================= 2 A RESULTS SECTION ================= -->
+<section class="chapter">
+<h1 id="s2">2 Độ ổn định</h1>
+<h2 id="s2-1">2.1 Giới thiệu và tóm tắt kết quả</h2>
+<p>Kết luận trước, rồi dẫn tới các mục con (<a href="#s2-2">Mục 2.2</a>).<sup class="fn">1</sup></p>
+
+<h2 id="s2-2">2.2 Kết quả</h2>
+<h3 id="s2-2-1">2.2.1 Tỷ lệ lỗi theo phiên bản</h3>
+<p>Thiết lập: đo cái gì, trên bao nhiêu mẫu, so với gì.</p>
+
+<figure>
+  <table class="data">
+    <tr><th>Phiên bản</th><th class="num">Tỷ lệ lỗi: API</th><th class="num">Tỷ lệ lỗi: Web</th></tr>
+    <tr><td>X 2.0</td><td class="num best">0,10% (± 0,02%)</td><td class="num best">0,19% (± 0,05%)</td></tr>
+    <tr><td>X 1.4</td><td class="num second">0,14% (± 0,03%)</td><td class="num">0,33% (± 0,07%)</td></tr>
+    <tr><td>X 1.3</td><td class="num">0,21% (± 0,04%)</td><td class="num second">0,30% (± 0,06%)</td></tr>
+  </table>
+  <figcaption><span class="label">[Table 2.2.1.A]</span> <span class="lead">Tỷ lệ lỗi theo phiên bản.</span>
+    Thấp hơn là tốt hơn. <strong>In đậm</strong> là tốt nhất, <u>gạch dưới</u> là tốt nhì. Trung bình 5 lần chạy, ± là khoảng tin cậy 95%.</figcaption>
+</figure>
+
+<p>Diễn giải 1–3 đoạn: điều gì đáng chú ý, vì sao, có giới hạn gì.</p>
+
+<figure>
+  <!-- paste SVG from scripts/bar_chart.py here, or <img src="chart.svg"> -->
+  <figcaption><span class="label">[Figure 2.2.1.B]</span> <span class="lead">X 2.0 có độ trễ thấp nhất trên mọi khu vực.</span>
+    Độ trễ p95 (ms), thấp hơn là tốt hơn. Thanh lỗi: khoảng tin cậy 95%.</figcaption>
+</figure>
+
+<h3 id="s2-2-2">2.2.2 Ví dụ hành vi</h3>
+<figure>
+  <div class="transcript">
+    <div class="who">Người dùng</div>
+    <p>…</p>
+    <div class="who">Hệ thống</div>
+    <p>…</p>
+  </div>
+  <figcaption><span class="label">[Transcript 2.2.2.A]</span> <span class="lead">Một ví dụ cụ thể.</span> Bối cảnh, phiên bản dùng, điều cần để ý.</figcaption>
+</figure>
+
+<h2 id="s2-3">2.3 Kết luận</h2>
+<p>Nhắc lại phán quyết, kèm mức độ chắc chắn.</p>
+
+<div class="footnotes">
+  <p><sup>1</sup> Định nghĩa / trích dẫn / nguồn.</p>
+</div>
+</section>
+
+<!-- ================= APPENDIX ================= -->
+<section class="chapter">
+<h1 id="appendix">9 Phụ lục</h1>
+<h2 id="a1">9.1 Danh sách câu hỏi</h2>
+<p>…</p>
+</section>
+
+</body>
+</html>

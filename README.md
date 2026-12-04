@@ -9,6 +9,10 @@ Skill cho [Claude Code](https://claude.com/claude-code) để viết và xuất 
 - chú thích hình `[Figure X.Y.A]` mở đầu bằng một câu kết luận in đậm
 - giọng văn thận trọng ("chúng tôi cho rằng"), phần giới hạn và kết luận riêng
 
+![Bìa, tóm tắt điều hành và hai trang kết quả của báo cáo mẫu](docs/preview.png)
+
+Xem trọn báo cáo mẫu 9 trang: [docs/bao-cao-mau.pdf](docs/bao-cao-mau.pdf). Ứng dụng "Lumen 2.0", "Công ty Mẫu" và mọi số liệu trong đó đều là giả lập.
+
 Repo này không liên quan tới Anthropic. Skill chỉ mượn cách trình bày; nó không bao giờ đặt tên, logo của Anthropic hay chữ "System Card" lên bìa báo cáo của bạn.
 
 ## Khi nào skill tự chạy
@@ -49,6 +53,10 @@ Skill đi qua 8 bước:
 6. **Xuất PDF** bằng `scripts/build_pdf.py`.
 7. **Kiểm tra từng trang** và đối chiếu mọi con số với nguồn.
 8. **Báo lại** đường dẫn file, các mục `[TBD]`, những gì chưa kiểm được và những số skill tự tính.
+
+Một trang kết quả điển hình: kết luận đứng trước, rồi bảng và biểu đồ, mỗi hình có chú thích mở đầu bằng câu kết luận in đậm.
+
+<img src="docs/page-results.png" alt="Trang kết quả: bảng tỷ lệ lỗi và biểu đồ số sự cố theo tháng" width="560">
 
 Báo cáo được lưu trong `report/` ở thư mục đang làm việc. Nếu thư mục đó chứa dữ liệu nguồn (ví dụ một vault Obsidian hay git repo) thì báo cáo chuyển sang `~/Documents/reports/<tên>/`, trừ khi bạn đồng ý lưu ngay tại đó sau một lần cảnh báo.
 
@@ -95,4 +103,5 @@ references/structure-and-voice.md khung báo cáo, mẫu tóm tắt, cách đán
 assets/template.html              toàn bộ CSS và một ví dụ cho mỗi thành phần (bìa, bảng, hình, transcript, chú thích)
 scripts/build_pdf.py              HTML → PDF, điền số trang mục lục
 scripts/bar_chart.py              JSON → biểu đồ cột SVG
+docs/                             ảnh minh hoạ và báo cáo mẫu cho README (skill không dùng tới)
 ```

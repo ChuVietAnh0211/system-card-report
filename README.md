@@ -9,9 +9,9 @@ Skill cho [Claude Code](https://claude.com/claude-code) để viết và xuất 
 - chú thích hình `[Figure X.Y.A]` mở đầu bằng một câu kết luận in đậm
 - giọng văn thận trọng ("chúng tôi cho rằng"), phần giới hạn và kết luận riêng
 
-![Bìa, tóm tắt điều hành và hai trang kết quả của báo cáo mẫu](docs/preview.png)
+![Bìa, tóm tắt điều hành và hai trang kết quả của báo cáo mẫu tiếng Anh](docs/preview.png)
 
-Xem trọn báo cáo mẫu 9 trang: [docs/bao-cao-mau.pdf](docs/bao-cao-mau.pdf). Ứng dụng "Lumen 2.0", "Công ty Mẫu" và mọi số liệu trong đó đều là giả lập.
+Xem trọn báo cáo mẫu 14 trang (tiếng Anh): [docs/sample-report.pdf](docs/sample-report.pdf). Ứng dụng "Lumen 2.0", "Example Co." và mọi số liệu trong đó đều là giả lập. Báo cáo viết theo ngôn ngữ của yêu cầu: nhờ bằng tiếng Việt thì ra tiếng Việt, kể cả dấu thập phân (`0,19%`).
 
 Repo này không liên quan tới Anthropic. Skill chỉ mượn cách trình bày; nó không bao giờ đặt tên, logo của Anthropic hay chữ "System Card" lên bìa báo cáo của bạn.
 
@@ -56,7 +56,7 @@ Skill đi qua 8 bước:
 
 Một trang kết quả điển hình: kết luận đứng trước, rồi bảng và biểu đồ, mỗi hình có chú thích mở đầu bằng câu kết luận in đậm.
 
-<img src="docs/page-results.png" alt="Trang kết quả: bảng tỷ lệ lỗi và biểu đồ số sự cố theo tháng" width="560">
+<img src="docs/page-results.png" alt="Trang kết quả: tóm tắt, cách đo và biểu đồ độ trễ p95 theo khu vực" width="560">
 
 Báo cáo được lưu trong `report/` ở thư mục đang làm việc. Nếu thư mục đó chứa dữ liệu nguồn (ví dụ một vault Obsidian hay git repo) thì báo cáo chuyển sang `~/Documents/reports/<tên>/`, trừ khi bạn đồng ý lưu ngay tại đó sau một lần cảnh báo.
 
@@ -100,7 +100,7 @@ Dán SVG thẳng vào trong `<figure>` của HTML, không dùng `<img>` (sẽ m�
 ```
 SKILL.md                          hướng dẫn cho Claude: 8 bước, quy tắc khi xung đột, các biến thể
 references/structure-and-voice.md khung báo cáo, mẫu tóm tắt, cách đánh số, chú thích, giọng văn, checklist
-assets/template.html              toàn bộ CSS và một ví dụ cho mỗi thành phần (bìa, bảng, hình, transcript, chú thích)
+assets/template.html              toàn bộ CSS và một ví dụ tiếng Anh cho mỗi thành phần (bìa, bảng, hình, transcript, chú thích)
 scripts/build_pdf.py              HTML → PDF, điền số trang mục lục
 scripts/bar_chart.py              JSON → biểu đồ cột SVG
 docs/                             ảnh minh hoạ và báo cáo mẫu cho README (skill không dùng tới)

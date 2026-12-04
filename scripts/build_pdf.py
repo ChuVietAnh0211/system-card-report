@@ -13,6 +13,8 @@ What it does:
 
 Needs: Google Chrome or Chromium (>= 131 for @page page numbers) and poppler-utils (pdftotext).
 Set CHROME=/path/to/chrome to choose the browser.
+Chrome's sandbox stays on, except as root or inside a container (Docker, Podman);
+set CHROME_NO_SANDBOX=1 to turn it off elsewhere, for HTML you trust.
 """
 import glob, html, os, re, shutil, subprocess, sys, tempfile
 
@@ -70,13 +72,28 @@ def toc_html(heads, pages=None):
     return '<nav id="toc">\n' + "\n".join(rows) + '\n</nav>'
 
 
+def needs_no_sandbox():
+    """Chrome's sandbox can't run as root or in most containers; keep it on everywhere else."""
+    if os.environ.get("CHROME_NO_SANDBOX") == "1":
+        return True
+    if hasattr(os, "geteuid") and os.geteuid() == 0:
+        return True
+    return os.path.exists("/.dockerenv") or os.path.exists("/run/.containerenv")
+
+
 def print_pdf(chrome, html_path, pdf_path):
-    cmd = [chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-pdf-header-footer",
+    cmd = [chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
            "--run-all-compositor-stages-before-draw", "--virtual-time-budget=15000",
            f"--print-to-pdf={pdf_path}", "file://" + os.path.abspath(html_path)]
+    if needs_no_sandbox():
+        cmd.insert(1, "--no-sandbox")
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
     if not os.path.exists(pdf_path):
-        sys.exit("Chrome failed:\n" + r.stderr[-2000:])
+        hint = ""
+        if "--no-sandbox" not in cmd and "sandbox" in r.stderr.lower():
+            hint = ("\n\nChrome's sandbox could not start on this system. If you trust the HTML, "
+                    "re-run with CHROME_NO_SANDBOX=1.")
+        sys.exit("Chrome failed:\n" + r.stderr[-2000:] + hint)
 
 
 def page_texts(pdf_path):

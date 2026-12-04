@@ -33,6 +33,6 @@ Out of scope: vulnerabilities in Chrome, poppler, Python or Claude Code themselv
 
 ## Things to know when using the skill
 
-- `build_pdf.py` starts Chrome with `--no-sandbox` so it works in containers and as root. Only render HTML you trust. If a report includes text copied from untrusted sources, check it before rendering.
+- `build_pdf.py` keeps Chrome's sandbox on. It turns the sandbox off (`--no-sandbox`) only when it runs as root, inside a container (Docker, Podman), or with `CHROME_NO_SANDBOX=1`, because Chrome's sandbox cannot start there. In those cases, only render HTML you trust. If a report includes text copied from untrusted sources, check it before rendering.
 - The template loads fonts from Google Fonts, so rendering makes a network request to Google. Rendering offline works, with fallback fonts.
 - Reports are written to the folder you work in, or to `~/Documents/reports/`. Review a report before sharing it: it may contain the source data you gave Claude.

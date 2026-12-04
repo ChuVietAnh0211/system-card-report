@@ -4,6 +4,8 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
 ### Added
 
 - `scripts/chart.py`: paired bars for two conditions (solid and hatched or light), diverging bars with signed labels, overlapping and stacked bars, sorted horizontal bars with an optional subset overlay, and line charts with log axes, point labels, error bars or shaded bands. Every type can add a dashed reference line, and bars can mark a truncated axis.
@@ -38,6 +40,7 @@ All notable changes to this project are listed here. The format follows [Keep a 
 - README with install steps, usage, preview images and a fictional 14-page sample report (`docs/sample-report.pdf`).
 - MIT license.
 
-[Unreleased]: https://github.com/sandevastated/system-card-report/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/sandevastated/system-card-report/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/sandevastated/system-card-report/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/sandevastated/system-card-report/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sandevastated/system-card-report/releases/tag/v1.0.0
